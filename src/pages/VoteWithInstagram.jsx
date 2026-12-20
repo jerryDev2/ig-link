@@ -1,9 +1,14 @@
-import React from 'react'
-
+import React from "react";
+import logo from "../assets/images/ig-3.png";
 function VoteWithInstagram() {
   return (
-    <div>VoteWithInstagram</div>
-  )
+    <div>
+      <img src={logo} alt="" />
+      <div>
+        
+      </div>
+    </div>
+  );
 }
 
-export default VoteWithInstagram
+export default VoteWithInstagram;
