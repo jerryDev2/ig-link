@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+  padding: 0px;
+  margin: 0px;
+}
+
+:root {
+  color: white;
+  color: blue;
+  color: black;
+}
+
+.head {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+.text {
+  color: black;
+}
+.login {
+  border: 2px #858585 solid;
+  padding: 5px;
+  padding-inline: 15px;
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 19px;
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    border: none;
+    outline: none;
+  }
+}
+.login2 {
+  border: 2px  #858585 solid;
+  padding: 5px;
+  padding-inline: 15px;
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 12px;
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    border: none;
+    outline: none;
+  }
+}
+.button{
+    border: 1px   solid;
+    padding: 15px;
+    color: white;
+    font-size: 18px;
+    border-radius: 30px;
+    width: 100%;
+    margin-top: 19px;
+    background-color: blue;
+}
+.igm{
+    width: 100px;
+
+}
+.imgp{
+    /* max-width: 1000px;
+    margin-inline: auto; */
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+    flex-direction: column;
+
+}
+
+.form{
+    max-width: 600px;
+    margin-inline: auto;
+    width: 100%;
+}
+.passwordb{
+    border: 1px   solid;
+    padding: 15px;
+    color: black;
+    border: none;
+    font-size: 18px;
+    border-radius: 30px;
+    width: 100%;
+    margin-top: 19px;
+    cursor: pointer;
+    background-color: transparent;
+    
+}
+
+:hover.passwordb{
+    background-color: #c0c0c0;
+    color: #ffffff;
+}
+.new{
+    border: 1px  rgb(40, 40, 217) solid;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 30px;
+    width: 100%;
+    margin-top: 40px;
+    color: rgb(72, 72, 148);
+}
+:hover.new{
+    background-color:#c0c0c0 ;
+    color: blue;
+}
+.lastlogo{
+    width: 90px;
+
+}
+.meta{
+    with: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
