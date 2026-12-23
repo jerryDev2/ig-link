@@ -1,0 +1,173 @@
+.google-vote-page {
+  --vote-ink: #202124;
+  --vote-muted: #5f6368;
+  --vote-blue: #0873c4;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 36px 20px;
+  color: var(--vote-ink);
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.google-vote-panel {
+  width: 100%;
+  max-width: 600px;
+}
+
+.google-vote-brand {
+  margin: 0 0 22px;
+  color: var(--vote-blue);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.google-vote-panel h1 {
+  margin: 0 0 22px;
+  font-size: 21px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.google-vote-form {
+  display: grid;
+  gap: 12px;
+
+  margin-inline: auto;
+}
+
+.google-vote-field {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 58px;
+  padding: 7px 14px;
+  border: 2px solid #858585;
+  border-radius: 15px;
+  background: #fff;
+  transition: border-color 160ms ease;
+}
+
+.google-vote-field:focus-within {
+  border-color: var(--vote-blue);
+}
+
+.google-vote-field input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 12px 0 3px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--vote-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.google-vote-field label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  padding: 0 3px;
+  color: var(--vote-muted);
+  font-size: 14px;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: 140ms ease;
+}
+
+.google-vote-field:focus-within label,
+.google-vote-field.has-value label {
+  top: -2px;
+  left: 10px;
+  background: #fff;
+  color: var(--vote-blue);
+  font-size: 11px;
+}
+
+.google-vote-form .google-vote-remember input {
+  width: 14px;
+  min-height: 14px;
+  margin: 0;
+  accent-color: var(--vote-blue);
+}
+
+.google-vote-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  font-size: 13px;
+}
+
+.google-vote-form button {
+  min-height: 50px;
+  margin-top: 7px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: #0000ff;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  transition: background-color 160ms ease;
+}
+
+.google-vote-form button:hover {
+  background: #1717ee;
+}
+
+.google-vote-create {
+  margin: 22px 0 24px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.google-vote-links {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.google-vote-links a,
+.google-vote-create a {
+  color: var(--vote-blue);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.google-vote-links a:hover,
+.google-vote-create a:hover {
+  text-decoration: underline;
+}
+
+.google-vote-disclaimer {
+  margin: 28px 0 0;
+  color: var(--vote-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.google-vote-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .google-vote-page {
+    place-items: start center;
+    padding: 18vh 20px 32px;
+  }
+
+  .google-vote-panel {
+    transform: none;
+  }
+}

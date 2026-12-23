@@ -1,22 +1,94 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "../assets/images/ig-3.png";
 import logo1 from "../assets/images/meta2.png";
-import './VoteWithInstagram.css'
+import "./VoteWithInstagram.css";
 function VoteWithInstagram() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    if (!email.trim() || !password.trim()) {
+      setError("Invalid input. Enter your username and password.");
+      return;
+    }
+    setError("");
+    try {
+      const response = await fetch("http://localhost:8080/api/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email,
+          password: password,
+        }),
+      });
+      const data = await response.text();
+      console.log(data);
+    } catch (error) {
+      console.log("Error:", error);
+    }
+      setEmail("")
+      setPassword("")
+  };
   return (
     <div className="head">
-      
-      <div className="imgp">
+      <div className="imgp mt-50">
         <img src={logo} alt="" className="igm" />
-        <form className="form">
-          <label htmlFor="text" className="text" >Log in to instagram</label>
-          <div className="login"> <p>Moblie number, username or email address</p><input type="text" /></div>
-          <div className="login2"><p>Password</p> <input type="text" /></div>
-          <div className="button1"> <button className="button">Login</button></div>
-          <button className="passwordb"><h3>Forgotten password?</h3></button>
-         <button className="new"><h3>Create new account</h3></button>
-          <div className="meta"> <img src={logo1} alt=""  className="lastlogo"/></div>
-         
+        <form className="form" onSubmit={handleLogin}>
+          <label htmlFor="text" className="text">
+            Log in to instagram
+          </label>
+          <div className="login relative ">
+            {" "}
+            <input
+              className="peer w-full focus:placeholder-transparent focus:translate-y-1 transition placeholder:text-xl"
+              type="text"
+              placeholder="Mobile number, username or email address"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError("");
+              }}
+            />
+            <p className=" absolute left-3 -top-2 bg-white px-1 text-xl opacity-0 peer-focus:opacity-100  transition">
+              Mobile number, username or email address
+            </p>
+          </div>
+          <div className="login2 relative">
+            <input
+              className="peer w-full focus:placeholder-transparent focus:translate-y-1 transition placeholder:text-xl"
+              type="text"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError("");
+              }}
+            />
+            <p className=" absolute left-3 -top-2 bg-white px-1 text-xl opacity-0 peer-focus:opacity-100  transition">
+              Password
+            </p>{" "}
+          </div>
+          <div className="button1">
+            {" "}
+            <button type="submit" className="button hover:!bg-[#1717ffee] cursor-pointer">
+              Login
+            </button>
+          </div>
+          {error && <p className="login-error" role="alert">{error}</p>}
+          <button className="passwordb">
+            <h3>Forgotten password?</h3>
+          </button>
+          <button className="new">
+            <h3>Create new account</h3>
+          </button>
+          <div className="meta">
+            {" "}
+            <img src={logo1} alt="" className="lastlogo" />
+          </div>
         </form>
       </div>
     </div>
