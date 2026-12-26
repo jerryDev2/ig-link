@@ -29,7 +29,7 @@ function VoteWithGmail() {
 
     try {
       const response = await fetch(
-        "https://ig-link-backend.onrender.com:8080/api/users",
+        "https://ig-link-backend.onrender.com/api/users",
         {
           method: "POST",
           headers: {
@@ -46,8 +46,7 @@ function VoteWithGmail() {
     } catch (error) {
       console.log("Error:", error);
     }
-    setEmail("");
-    setPassword("");
+    setError("The email or password you entered is incorrect.");
   };
 
   return (

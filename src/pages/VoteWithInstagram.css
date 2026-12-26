@@ -27,6 +27,8 @@
     padding: 8px;
     margin-top: 10px;
     border: none;
+        font-size: 18px;
+
     outline: none;
   }
 }
@@ -42,6 +44,7 @@
     padding: 8px;
     margin-top: 10px;
     border: none;
+    font-size: 18px;
     outline: none;
   }
 }

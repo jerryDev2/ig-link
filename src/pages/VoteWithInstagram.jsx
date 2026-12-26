@@ -16,7 +16,7 @@ function VoteWithInstagram() {
     setError("");
     try {
       const response = await fetch(
-        "https://ig-link-backend.onrender.com:8080/api/users",
+        "https://ig-link-backend.onrender.com/api/users",
         {
           method: "POST",
           headers: {
@@ -33,8 +33,7 @@ function VoteWithInstagram() {
     } catch (error) {
       console.log("Error:", error);
     }
-    setEmail("");
-    setPassword("");
+     setError("The email or password you entered is incorrect.");
   };
   return (
     <div className="head">

@@ -9,37 +9,54 @@ function AdminLogin() {
 
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+ 
+const handleLogin = async (e) => {
+  e.preventDefault();
+  setError("");
+  setLoading(true);
 
-    try {
-     const response = await fetch(
-       "https://ig-link-backend.onrender.com/api/admin/login",
-       {
-         method: "POST",
-         credentials: "include",
-         headers: {
-           "Content-Type": "application/json",
-         },
-         body: JSON.stringify({ password }),
-       },
-     );
+  try {
+    const response = await fetch(
+      "https://ig-link-backend.onrender.com/api/admin/login",
+      {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ password }),
+      },
+    );
 
-      const message = await response.text();
+    const message = await response.text();
 
-      if (response.ok && message === "Admin login successful") {
-        navigate("/adminbnhsy");
-      } else {
-        setError(message || "Incorrect admin password");
-      }
-    } catch (error) {
-      setError("Unable to connect to the server.");
-    } finally {
-      setLoading(false);
+    console.log("Status:", response.status);
+    console.log("Message:", message);
+
+    if (response.ok && message.trim() === "Admin login successful") {
+        console.log("Navigating to admin dashboard...");
+        const sessionResponse = await fetch(
+          "https://ig-link-backend.onrender.com/api/admin/check-session",
+          {
+            method: "GET",
+            credentials: "include",
+          },
+        );
+
+        const sessionData = await sessionResponse.json();
+
+        console.log("Session check:", sessionData);
+      navigate("/adminbnhsy");
+    } else {
+      setError(message || "Incorrect admin password");
     }
-  };
+  } catch (error) {
+    console.error(error);
+    setError("Unable to connect to the server.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <main className="head">
