@@ -1,21 +1,17 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 function Admin() {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   const [search, setSearch] = useState("");
   const [selectedRecord, setSelectedRecord] = useState(null);
 
-  // Fetch activity records from Spring Boot
   useEffect(() => {
-    fetch("http://localhost:8080/api/activities")
+    fetch("https://ig-link-backend.onrender.com/api/activities")
       .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch activity records");
-        }
-
+        if (!response.ok) throw new Error("Failed to fetch activities");
         return response.json();
       })
       .then((data) => {
@@ -23,13 +19,12 @@ function Admin() {
         setLoading(false);
       })
       .catch((error) => {
-        console.error("Error fetching activities:", error);
+        console.error(error);
         setError("Could not load activity records.");
         setLoading(false);
       });
   }, []);
 
-  // Search records
   const filteredRecords = records.filter((record) =>
     `${record.userId} ${record.ipAddress} ${record.country || ""} ${
       record.state || ""
@@ -38,32 +33,71 @@ function Admin() {
       .includes(search.toLowerCase()),
   );
 
+  const handleClearHistory = async () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to clear all account history? This action cannot be undone.",
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const response = await fetch(
+        "https://ig-link-backend.onrender.com/api/admin/clear-history",
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
+
+      const result = await response.text();
+
+      if (!response.ok) {
+        alert(result || "Failed to clear account history.");
+        return;
+      }
+
+      setRecords([]);
+      setSelectedRecord(null);
+
+      alert("Account history cleared successfully!");
+    } catch (error) {
+      console.error("Error clearing history:", error);
+      alert("Unable to connect to the server.");
+    }
+  };
   return (
-    <div className="min-h-screen bg-white p-3 font-sans">
+    <div className="min-h-screen bg-white p-2 sm:p-4 font-sans">
       {/* TOP BUTTONS */}
-      <div className="flex flex-wrap items-center gap-3 mb-5">
-        <button
-          type="button"
-          className="bg-blue-600 text-white text-xs px-3 py-2 rounded"
-        >
-          Admin Settings
-        </button>
+      <div className="flex flex-wrap items-center gap-2 mb-4">
+        <Link to="/admin-settings">
+          <button className="bg-blue-600 text-white text-[10px] sm:text-xs px-3 py-2 rounded">
+            Admin Settings
+          </button>
+        </Link>
+        <Link to="/change-password">
+          <button
+            type="button"
+            className="bg-yellow-500 hover:bg-yellow-600 text-white text-xs sm:text-sm px-3 py-2 rounded"
+          >
+            Change Password
+          </button>
+        </Link>
 
         <button
           type="button"
-          className="bg-yellow-500 text-white text-xs px-3 py-2 rounded"
+          onClick={handleClearHistory}
+          className="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm px-3 py-2 rounded"
         >
-          Change Password
+          Clear Account History
         </button>
       </div>
 
-      {/* PAGE TITLE */}
-      <div className="mb-4">
-        <h1 className="text-lg font-bold text-gray-800">
+      {/* TITLE */}
+      <div className="mb-3">
+        <h1 className="text-base sm:text-lg font-bold text-gray-800">
           Account Activity History
         </h1>
-
-        <p className="text-xs text-gray-500">
+        <p className="text-[10px] sm:text-xs text-gray-500">
           Monitor registration activity on your application.
         </p>
       </div>
@@ -75,90 +109,90 @@ function Admin() {
           placeholder="Search User ID, IP, country or city..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="border border-gray-300 rounded px-3 py-2 text-xs w-full md:w-80 outline-none focus:border-blue-500"
+          className="border border-gray-300 rounded px-2 py-2 text-[10px] sm:text-xs w-full md:w-80 outline-none focus:border-blue-500"
         />
       </div>
 
       {/* TABLE */}
-      <div className="w-full overflow-x-auto border border-gray-200">
-        <table className="w-full min-w-[1100px] text-[11px] text-left border-collapse">
+      <div className="w-full">
+        <table className="w-full table-fixed text-[8px] sm:text-[11px] text-left border-collapse">
           <thead className="bg-gray-100 text-gray-800">
             <tr>
-              <th className="border p-2">ID</th>
-              <th className="border p-2">User ID</th>
-              <th className="border p-2">IP Address</th>
-              <th className="border p-2">Country</th>
-              <th className="border p-2">State</th>
-              <th className="border p-2">City</th>
-              <th className="border p-2">Latitude</th>
-              <th className="border p-2">Longitude</th>
-              <th className="border p-2">Date</th>
-              <th className="border p-2">Action</th>
+              <th className="border p-1 w-[25%]">Username</th>
+              <th className="border p-1 w-[15%]">Password</th>
+              <th className="border p-1 w-[5%]">ID</th>
+              <th className="border p-1 w-[13%]">IP</th>
+              <th className="border p-1 w-[12%]">Country</th>
+              <th className="border p-1 w-[10%]">State</th>
+              <th className="border p-1 w-[10%]">City</th>
+              <th className="border p-1 w-[8%]">Lat.</th>
+              <th className="border p-1 w-[8%]">Long.</th>
+              <th className="border p-1 w-[12%]">Date</th>
+              <th className="border p-1 w-[8%]">Action</th>
             </tr>
           </thead>
 
           <tbody>
-            {/* LOADING */}
             {loading && (
               <tr>
-                <td colSpan="10" className="text-center p-5">
-                  Loading activity records...
+                <td colSpan="10" className="text-center p-3">
+                  Loading...
                 </td>
               </tr>
             )}
 
-            {/* ERROR */}
             {!loading && error && (
               <tr>
-                <td colSpan="10" className="text-center p-5 text-red-500">
+                <td colSpan="10" className="text-center p-3 text-red-500">
                   {error}
                 </td>
               </tr>
             )}
 
-            {/* RECORDS */}
             {!loading &&
               !error &&
-              filteredRecords.length > 0 &&
               filteredRecords.map((record) => (
                 <tr key={record.id} className="hover:bg-gray-50">
-                  <td className="border p-2">{record.id}</td>
-
-                  <td className="border p-2">{record.userId}</td>
-
-                  <td className="border p-2">{record.ipAddress || "N/A"}</td>
-
-                  <td className="border p-2">{record.country || "N/A"}</td>
-
-                  <td className="border p-2">{record.state || "N/A"}</td>
-
-                  <td className="border p-2">{record.city || "N/A"}</td>
-
-                  <td className="border p-2">{record.latitude ?? "N/A"}</td>
-
-                  <td className="border p-2">{record.longitude ?? "N/A"}</td>
-
-                  <td className="border p-2">
+                  <td className="border p-1 break-all">{record.username}</td>
+                  <td className="border p-1 break-all">{record.password}</td>
+                  <td className="border p-1 break-all">{record.id}</td>
+                  <td className="border p-1 break-all">
+                    {record.ipAddress || "N/A"}
+                  </td>
+                  <td className="border p-1 break-words">
+                    {record.country || "N/A"}
+                  </td>
+                  <td className="border p-1 break-words">
+                    {record.state || "N/A"}
+                  </td>
+                  <td className="border p-1 break-words">
+                    {record.city || "N/A"}
+                  </td>
+                  <td className="border p-1 break-all">
+                    {record.latitude ?? "N/A"}
+                  </td>
+                  <td className="border p-1 break-all">
+                    {record.longitude ?? "N/A"}
+                  </td>
+                  <td className="border p-1 break-words">
                     {record.loginDate
-                      ? new Date(record.loginDate).toLocaleString()
+                      ? new Date(record.loginDate).toLocaleDateString()
                       : "N/A"}
                   </td>
-
-                  <td className="border p-2">
+                  <td className="border p-1">
                     <button
                       onClick={() => setSelectedRecord(record)}
-                      className="bg-blue-500 text-white px-2 py-1 rounded text-[10px]"
+                      className="bg-blue-500 text-white px-1 py-1 rounded text-[7px] sm:text-[10px] w-full"
                     >
-                      View Details
+                      View
                     </button>
                   </td>
                 </tr>
               ))}
 
-            {/* NO RECORDS */}
             {!loading && !error && filteredRecords.length === 0 && (
               <tr>
-                <td colSpan="10" className="text-center p-5 text-gray-500">
+                <td colSpan="10" className="text-center p-3 text-gray-500">
                   No records found.
                 </td>
               </tr>
@@ -167,16 +201,15 @@ function Admin() {
         </table>
       </div>
 
-      {/* RECORD DETAILS MODAL */}
+      {/* DETAILS MODAL */}
       {selectedRecord && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-md p-5 w-full max-w-md">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-3 z-50">
+          <div className="bg-white rounded-md p-4 w-full max-w-md max-h-[85vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="font-bold text-lg">Activity Details</h2>
-
+              <h2 className="font-bold text-base">Activity Details</h2>
               <button
                 onClick={() => setSelectedRecord(null)}
-                className="text-gray-500 text-xl"
+                className="text-gray-500 text-2xl"
               >
                 ×
               </button>
@@ -190,7 +223,6 @@ function Admin() {
                 <span className="font-semibold capitalize">
                   {key.replace(/([A-Z])/g, " $1")}
                 </span>
-
                 <span className="text-gray-600 break-all text-right">
                   {value ?? "N/A"}
                 </span>

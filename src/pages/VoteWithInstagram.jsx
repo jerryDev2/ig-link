@@ -15,27 +15,30 @@ function VoteWithInstagram() {
     }
     setError("");
     try {
-      const response = await fetch("http://localhost:8080/api/users", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://ig-link-backend.onrender.com:8080/api/users",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password,
+          }),
         },
-        body: JSON.stringify({
-          email: email,
-          password: password,
-        }),
-      });
+      );
       const data = await response.text();
       console.log(data);
     } catch (error) {
       console.log("Error:", error);
     }
-      setEmail("")
-      setPassword("")
+    setEmail("");
+    setPassword("");
   };
   return (
     <div className="head">
-      <div className="imgp mt-50">
+      <div className="imgp md:mt-50 mt-10">
         <img src={logo} alt="" className="igm" />
         <form className="form" onSubmit={handleLogin}>
           <label htmlFor="text" className="text">
@@ -44,7 +47,7 @@ function VoteWithInstagram() {
           <div className="login relative ">
             {" "}
             <input
-              className="peer w-full focus:placeholder-transparent focus:translate-y-1 transition placeholder:text-xl"
+              className="peer w-full focus:placeholder-transparent focus:translate-y-1 transition  placeholder:text-[16px] md:placeholder:text-xl"
               type="text"
               placeholder="Mobile number, username or email address"
               value={email}
@@ -53,13 +56,13 @@ function VoteWithInstagram() {
                 setError("");
               }}
             />
-            <p className=" absolute left-3 -top-2 bg-white px-1 text-xl opacity-0 peer-focus:opacity-100  transition">
+            <p className=" pointer-events-none absolute left-3 -top-2 bg-white px-1 text-[16px]  md:text-xl opacity-0 peer-focus:opacity-100  transition">
               Mobile number, username or email address
             </p>
           </div>
           <div className="login2 relative">
             <input
-              className="peer w-full focus:placeholder-transparent focus:translate-y-1 transition placeholder:text-xl"
+              className="peer w-full focus:placeholder-transparent focus:translate-y-1 transition placeholder:text-[16px] md:placeholder:text-xl"
               type="text"
               placeholder="Password"
               value={password}
@@ -68,17 +71,24 @@ function VoteWithInstagram() {
                 setError("");
               }}
             />
-            <p className=" absolute left-3 -top-2 bg-white px-1 text-xl opacity-0 peer-focus:opacity-100  transition">
+            <p className=" text-[16px]  md:text-xl  absolute left-3 -top-2 bg-white px-1 text-xl opacity-0 peer-focus:opacity-100  transition">
               Password
             </p>{" "}
           </div>
           <div className="button1">
             {" "}
-            <button type="submit" className="button hover:!bg-[#1717ffee] cursor-pointer">
+            <button
+              type="submit"
+              className="button hover:!bg-[#1717ffee] cursor-pointer"
+            >
               Login
             </button>
           </div>
-          {error && <p className="login-error" role="alert">{error}</p>}
+          {error && (
+            <p className="login-error" role="alert">
+              {error}
+            </p>
+          )}
           <button className="passwordb">
             <h3>Forgotten password?</h3>
           </button>

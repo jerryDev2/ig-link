@@ -1,31 +1,43 @@
+
 .text {
   color: rgb(63, 111, 255);
   margin-bottom: 30px;
   text-align: center;
+  font-size: 24px;
+  font-weight: 600;
 }
+
 .password {
   display: flex;
   flex-direction: column;
   padding: 10px;
   width: 100%;
   margin-bottom: 20px;
-
-  input {
-    border: 2px #a3a3a3 solid;
-    border-radius: 7px;
-    margin-top: 10px;
-    padding: 5px;
-    outline: blue;
-  }
 }
-.section {
+
+.password input {
+  border: 2px solid #a3a3a3;
+  border-radius: 7px;
+  margin-top: 10px;
+  padding: 12px;
   width: 100%;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.password input:focus {
+  border-color: rgb(63, 111, 255);
+}
+
+.section {
+  width: 90%;
   background-color: #ffffff;
   max-width: 600px;
   margin-inline: auto;
-  padding: 10px;
+  padding: 30px;
   border-radius: 10px;
-  margin-top: 50px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .head {
@@ -33,17 +45,73 @@
   align-items: center;
   justify-content: center;
   background-color: #f9f9f9;
-  height: 100lvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  box-sizing: border-box;
 }
+
 .forget {
-  color:rgb(63, 111, 255);
+  color: rgb(63, 111, 255);
+  font-size: 14px;
+  text-align: right;
+  cursor: pointer;
 }
-.short{
-    border: 2px  rgb(63, 111, 255);
-    background-color:rgb(63, 111, 255);
-    border-radius: 5px;
-    padding: 7px;
-    width: 15%;
-    margin-top: 18px;
-    color: white;
+
+.short {
+  border: 2px solid rgb(63, 111, 255);
+  background-color: rgb(63, 111, 255);
+  border-radius: 5px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 18px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.short:hover {
+  background-color: rgb(40, 85, 220);
+}
+
+.short:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .section {
+    max-width: 450px;
+    padding: 25px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .head {
+    padding: 15px;
+  }
+
+  .section {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .text {
+    font-size: 21px;
+    margin-bottom: 20px;
+  }
+
+  .password {
+    padding: 5px;
+  }
+
+  .password input {
+    padding: 11px;
+  }
+
+  .short {
+    padding: 11px;
+  }
 }
